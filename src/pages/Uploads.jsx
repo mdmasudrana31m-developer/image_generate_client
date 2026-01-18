@@ -5,8 +5,8 @@ import { IoCloudUploadOutline } from "react-icons/io5";
 const Uploads = () => {
   // Use percentage for initial/default values to keep it safe on all screens
   const [box, setBox] = useState({
-    x: 0,
-    y: 0,
+    x: 350,
+    y: 270,
     width: 200,
     height: 200,
   });
