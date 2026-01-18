@@ -236,7 +236,7 @@ const Uploads = () => {
                 e.target === containerRef.current ||
                 (e.target.tagName === "IMG" && e.target.alt === "background")
               ) {
-                setSelected(false);
+                bgInputRef.current.value = "";
                 bgInputRef.current.click();
               }
             }}
@@ -249,6 +249,7 @@ const Uploads = () => {
                 alt="background"
                 onClick={() => {
                   setSelected(false);
+                  bgInputRef.current.value = "";
                   bgInputRef.current.click();
                 }}
               />
@@ -268,9 +269,14 @@ const Uploads = () => {
                   id="mainImage"
                   accept="image/*"
                   hidden
+                  onClick={(e) => {
+                    e.target.value = "";
+                  }}
                   onChange={(e) => {
-                    setMainImage(e.target.files[0]);
-                    setTimeout(() => saveDraggable(), 100);
+                    if (e.target.files[0]) {
+                      setMainImage(e.target.files[0]);
+                      setTimeout(() => saveDraggable(), 100);
+                    }
                   }}
                 />
               </label>
@@ -324,9 +330,14 @@ const Uploads = () => {
               type="file"
               accept="image/*"
               hidden
+              onClick={(e) => {
+                e.target.value = "";
+              }}
               onChange={(e) => {
-                setBgImage(e.target.files[0]);
-                saveBackground(e.target.files[0]);
+                if (e.target.files[0]) {
+                  setBgImage(e.target.files[0]);
+                  saveBackground(e.target.files[0]);
+                }
               }}
             />
 
@@ -336,13 +347,15 @@ const Uploads = () => {
               type="file"
               accept="image/*"
               hidden
+              onClick={(e) => {
+                e.target.value = "";
+              }}
               onChange={(e) => {
                 if (e.target.files[0]) {
                   setMainImage(e.target.files[0]);
                   setSelected(false);
                   setTimeout(() => saveDraggable(), 100);
                 }
-                e.target.value = "";
               }}
             />
           </div>
